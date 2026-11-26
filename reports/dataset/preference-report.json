@@ -1,0 +1,56 @@
+{
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "class": "judgment",
+  "family": "CORPORATE_REGISTRY_LOOKUP",
+  "dataset_file": "training/corporate-registry-pairs.jsonl",
+  "generator": "training/build_preference_pairs.py",
+  "pair_count": 265,
+  "source_record_count": 19,
+  "source_kinds": [
+    "llm"
+  ],
+  "observed_miner_transcripts": 0,
+  "provenance_class": "unverified",
+  "gate": {
+    "unique_rejected_frac": 0.955,
+    "top_rejected_share": 0.008,
+    "identical_pairs": 0,
+    "length_shortcut_acc": 0.615,
+    "eval_negative_leak": 0.051,
+    "surface_probe_acc": 0.569,
+    "mean_chosen_chars": 96,
+    "mean_rejected_chars": 96,
+    "status": "PASS_OFFICIAL_PINNED_TRAINER",
+    "official_ci_run": "https://github.com/onchaindc/tallymark/actions/runs/45908332861",
+    "trainer": "telegraphprotocol/telegraph-wasm-baseline@1ed063e2f0066cfaf0e124d66ec6a17b7a6121fd float_runtime.train_adapter --check-data"
+  },
+  "design_checks": {
+    "same_jurisdiction_donors": true,
+    "one_field_corrupted_per_pair": true,
+    "duplicate_prompts_rejected": true,
+    "identical_pairs_rejected": true
+  },
+  "limitations": [
+    "Pairs are LLM-constructed counterfactuals, not captured Miner transcripts or human-authored labels.",
+    "Nineteen entities support the corpus across GB Companies House and US SEC EDGAR; broader jurisdiction coverage and entity-held-out evaluation remain necessary.",
+    "SEC active=true denotes a current EDGAR registrant evidenced by recent filings, not a Companies House-style corporate status field.",
+    "No model training, export, packaging, runnable endpoint, registration, or on-chain action has been performed."
+  ],
+  "heldout_evaluation": {
+    "file": "benchmarks/heldout/corporate-registry-adversarial-v1.json",
+    "entity_count": 6,
+    "split": "held_out",
+    "entity_overlap_with_training": 0,
+    "scenarios": [
+      "exact registration identifier resolution",
+      "similar-name collision resistance",
+      "current versus former legal names",
+      "active proposal to strike off status nuance"
+    ],
+    "validation": "structural split test passes; no live Miner response scoring performed"
+  },
+  "evaluator_hardening": {
+    "unsupported_extra_claims": "reported separately at case and provider level",
+    "weighted_score_changed": false
+  }
+}

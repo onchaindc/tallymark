@@ -1,0 +1,814 @@
+{
+  "id": "corporate-registry-real-v2",
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "title": "Expanded independent corporate registry references (real only)",
+  "version": "2.2.0",
+  "note": "All rows are independently sourced from official Companies House or SEC EDGAR entity pages. Synthetic controls live under fixtures/synthetic and must not be mixed into published real scores.",
+  "cases": [
+    {
+      "id": "ch-openai-uk-14367667",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "14367667",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "OPENAI UK LTD",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "14367667",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/14367667",
+        "retrievedAt": "2026-11-26T20:20:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-deepmind-07386350",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "07386350",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "DEEPMIND TECHNOLOGIES LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "07386350",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/07386350",
+        "retrievedAt": "2026-11-26T20:20:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-bbc-commercial-04463534",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "04463534",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "BBC COMMERCIAL LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "04463534",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/04463534",
+        "retrievedAt": "2026-11-26T20:20:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-dissolved-03877937",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "03877937",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "THE PULVER CARR PARTNERSHIP LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "03877937",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": false,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "dissolved",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/03877937",
+        "retrievedAt": "2026-11-26T20:20:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-arm-02587607",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "02587607",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "ARM LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "02587607",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/02587607",
+        "retrievedAt": "2026-11-26T21:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-revolut-08804411",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "08804411",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "REVOLUT LTD",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "08804411",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/08804411",
+        "retrievedAt": "2026-11-26T21:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "sec-apple-0000320193",
+      "kind": "real_reference",
+      "jurisdiction": "US",
+      "params": {
+        "company": "0000320193",
+        "jurisdiction": "US"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "Apple Inc.",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "0000320193",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "US",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        }
+      ],
+      "reference": {
+        "sourceName": "SEC EDGAR",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193",
+        "retrievedAt": "2026-11-26T21:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false,
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      }
+    },
+    {
+      "id": "sec-microsoft-0000789019",
+      "kind": "real_reference",
+      "jurisdiction": "US",
+      "params": {
+        "company": "0000789019",
+        "jurisdiction": "US"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "MICROSOFT CORP",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "0000789019",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "US",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        }
+      ],
+      "reference": {
+        "sourceName": "SEC EDGAR",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019",
+        "retrievedAt": "2026-11-26T21:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false,
+        "cik": "0000789019",
+        "ticker": "MSFT"
+      }
+    },
+    {
+      "id": "ch-google-uk-03977902",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "03977902",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "GOOGLE UK LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "03977902",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/03977902",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-amazon-uk-03223028",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "03223028",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "AMAZON UK SERVICES LTD.",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "03223028",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/03223028",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-meta-platforms-tech-uk-13792358",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "13792358",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "META PLATFORMS TECHNOLOGIES UK LTD",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "13792358",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/13792358",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "sec-alphabet-0001652044",
+      "kind": "real_reference",
+      "jurisdiction": "US",
+      "params": {
+        "company": "0001652044",
+        "jurisdiction": "US"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "Alphabet Inc.",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "0001652044",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "US",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        }
+      ],
+      "reference": {
+        "sourceName": "SEC EDGAR",
+        "sourceUrl": "https://www.sec.gov/edgar/browse/?CIK=0001652044&owner=include",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false,
+        "cik": "0001652044",
+        "ticker": "GOOGL"
+      }
+    },
+    {
+      "id": "sec-nvidia-0001045810",
+      "kind": "real_reference",
+      "jurisdiction": "US",
+      "params": {
+        "company": "0001045810",
+        "jurisdiction": "US"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "NVIDIA CORP",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "0001045810",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "US",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        }
+      ],
+      "reference": {
+        "sourceName": "SEC EDGAR",
+        "sourceUrl": "https://www.sec.gov/edgar/browse/?CIK=0001045810&owner=include",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false,
+        "cik": "0001045810",
+        "ticker": "NVDA"
+      }
+    },
+    {
+      "id": "ch-stripe-08480771",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "08480771",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "STRIPE PAYMENTS UK LTD",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "08480771",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/08480771",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-salesforce-05094083",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "05094083",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "SALESFORCE UK LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "05094083",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/05094083",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-nvidia-uk-03900676",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "03900676",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "NVIDIA LTD",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "03900676",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/03900676",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-spotify-06436047",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "06436047",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "SPOTIFY LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "06436047",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/06436047",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-wise-payments-07209813",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "07209813",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "WISE PAYMENTS LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "07209813",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/07209813",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    },
+    {
+      "id": "ch-uber-britannia-08823469",
+      "kind": "real_reference",
+      "jurisdiction": "GB",
+      "params": {
+        "company": "08823469",
+        "jurisdiction": "GB"
+      },
+      "claims": [
+        {
+          "key": "legal_name",
+          "expected": "UBER BRITANNIA LIMITED",
+          "rule": "case_insensitive"
+        },
+        {
+          "key": "registration_id",
+          "expected": "08823469",
+          "rule": "exact"
+        },
+        {
+          "key": "jurisdiction",
+          "expected": "GB",
+          "rule": "exact"
+        },
+        {
+          "key": "active",
+          "expected": true,
+          "rule": "exact"
+        },
+        {
+          "key": "status",
+          "expected": "active",
+          "rule": "case_insensitive"
+        }
+      ],
+      "reference": {
+        "sourceName": "Companies House",
+        "sourceUrl": "https://find-and-update.company-information.service.gov.uk/company/08823469",
+        "retrievedAt": "2026-11-26T00:00:00.000Z",
+        "independentlyReviewed": true,
+        "synthetic": false
+      }
+    }
+  ]
+}
