@@ -6,6 +6,7 @@ import {
   createGasLedger,
   recordFromReceipt,
   assertRailFeePolicy,
+  planRailFeeBudget,
 } from '../../src/payment/gas.js';
 import { selectBoundedPayment, isEscrowChallenge, ESCROW_OPTION } from '../../src/payment/escrow.js';
 
@@ -76,4 +77,24 @@ test('selectBoundedPayment prefers escrow', () => {
 test('isEscrowChallenge strict', () => {
   assert.equal(isEscrowChallenge(ESCROW_OPTION), true);
   assert.equal(isEscrowChallenge({ ...ESCROW_OPTION, payTo: '0x0' }), false);
+});
+
+test('planRailFeeBudget bounds escrow with optional declared deposit', () => {
+  const r = planRailFeeBudget({ scheme: 'escrow' });
+  assert.equal(r.ok, true);
+  assert.equal(r.nextEstimateUsd, 0);
+  assert.equal(r.depositGasUsd, 0);
+  const d = planRailFeeBudget({ scheme: 'escrow', escrowDepositGasUsd: '0.05' });
+  assert.equal(d.depositGasUsd, 0.05);
+  assert.throws(() => planRailFeeBudget({ scheme: 'escrow', escrowDepositGasUsd: -1 }));
+  assert.throws(() => planRailFeeBudget({ scheme: 'escrow', escrowDepositGasUsd: 'nan' }));
+});
+
+test('planRailFeeBudget fails closed on exact rail without estimate or ethUsd', () => {
+  assert.throws(() => planRailFeeBudget({ scheme: 'exact' }));
+  assert.throws(() => planRailFeeBudget({ scheme: 'exact', nextEstimateUsd: 0.01 }));
+  const ok = planRailFeeBudget({ scheme: 'exact', nextEstimateUsd: 0.01, ethUsd: 3000 });
+  assert.equal(ok.bounded, true);
+  assert.equal(ok.depositGasUsd, 0);
+  assert.throws(() => planRailFeeBudget({ scheme: 'legacy_full_model' }));
 });

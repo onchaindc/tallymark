@@ -74,6 +74,44 @@ export function assertRailFeePolicy({ scheme, perRequestNetworkFeeUsd, nextEstim
   throw new Error(`unsupported payment scheme for fee policy: ${scheme}`);
 }
 
+/**
+ * Preflight a rail's complete fee plan. Fail-closed: the exact rail needs both
+ * a per-request estimate and an ETH price so receipts reconcile against the
+ * ceiling; the escrow rail carries no per-request signing fee but may declare
+ * a one-off deposit gas cost that counts against the same ceiling.
+ */
+export function planRailFeeBudget({ scheme, nextEstimateUsd, ethUsd, escrowDepositGasUsd }) {
+  if (scheme === 'escrow') {
+    if (
+      escrowDepositGasUsd != null &&
+      (!Number.isFinite(Number(escrowDepositGasUsd)) || Number(escrowDepositGasUsd) < 0)
+    ) {
+      throw new Error('escrowDepositGasUsd must be a finite non-negative number when provided');
+    }
+    return {
+      ok: true,
+      scheme,
+      bounded: true,
+      nextEstimateUsd: 0,
+      depositGasUsd: escrowDepositGasUsd != null ? Number(escrowDepositGasUsd) : 0,
+    };
+  }
+  if (scheme === 'exact') {
+    if (nextEstimateUsd == null || !Number.isFinite(Number(nextEstimateUsd))) {
+      throw new Error(
+        'exact rail requires a finite pre-execution gas estimate (nextEstimateUsd); refuse unbounded fees',
+      );
+    }
+    if (ethUsd == null || !Number.isFinite(Number(ethUsd))) {
+      throw new Error(
+        'exact rail requires a finite ethUsd — receipts must reconcile against estimates; refuse unaccounted fees',
+      );
+    }
+    return { ok: true, scheme, bounded: true, nextEstimateUsd: Number(nextEstimateUsd), depositGasUsd: 0 };
+  }
+  throw new Error(`unsupported payment scheme for fee policy: ${scheme}`);
+}
+
 export function createGasLedger() {
   const entries = [];
   let spentUsd = 0;

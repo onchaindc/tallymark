@@ -449,7 +449,7 @@ Miner charges and network fees are different cost categories.
 
 The historical controlled Base Sepolia evaluation recorded $0.23 in Miner charges against a $0.24 ceiling. Base Sepolia network fees were outside that Miner-charge ceiling and were not metered in that run.
 
-The repository now contains gas-estimation, gas-budget assertion, and gas-ledger helpers. These utilities have unit tests, but the gas ledger is not yet wired as a complete live enforcement layer across the paid runner.
+The paid runner wires these as fail-closed enforcement: `TALLYMARK_GAS_CEILING_USD` is required (no unbounded bypass), the ceiling covers the combination of per-request fees and any declared escrow deposit gas, exact-rail runs must set `TALLYMARK_ETH_USD` so receipts reconcile against the ceiling, and the run reads its cases from the canonical v2 benchmark (`benchmarks/real/corporate-registry-v2.json`). What remains unproven is independent on-chain settlement verification and an operator-verified escrow deposit lifecycle.
 
 ### Escrow status
 
@@ -745,10 +745,9 @@ The following items are intentionally distinguished from implemented v1.0.0 func
 
 ### Still requiring integration or operational proof
 
-- Wire gas estimation, accounting, and hard gas-ceiling enforcement into every live paid execution path.
+- Independently verify on-chain settlement rather than relying only on receipt shape.
 - Complete and audit the payment settlement callback used by the paid runner.
 - Fund and verify the escrow deposit path before relying on escrow for larger runs.
-- Independently verify on-chain settlement rather than relying only on receipt shape.
 - Expand jurisdiction coverage only with authoritative reference sources and explicit field mappings.
 - Refresh time-sensitive reference records on a documented cadence.
 - Increase the number and diversity of real cases before making broader comparative claims.

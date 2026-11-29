@@ -19,7 +19,7 @@ import {
 import {
   createGasLedger,
   assertGasBudget,
-  assertRailFeePolicy,
+  planRailFeeBudget,
   recordFromReceipt,
 } from './payment/gas.js';
 import { selectBoundedPayment } from './payment/escrow.js';
@@ -34,11 +34,27 @@ const GAS_ESTIMATE_USD =
   process.env.TALLYMARK_GAS_ESTIMATE_USD != null ? Number(process.env.TALLYMARK_GAS_ESTIMATE_USD) : null;
 
 const PREFERRED_MINER_IDS = ['774921', '4433', '77393', '6164', '83159274', '1900999000'];
+const PLAN_JSON = process.env.TALLYMARK_PLAN_JSON ?? null;
 
 const casesDoc = JSON.parse(
-  await readFile(new URL('../fixtures/evaluation/corporate-registry-cases.json', import.meta.url), 'utf8'),
+  await readFile(new URL('../benchmarks/real/corporate-registry-v2.json', import.meta.url), 'utf8'),
 );
-const realCases = casesDoc.cases.filter((c) => c.kind === 'real_reference');
+const rawCases = Array.isArray(casesDoc) ? casesDoc : (casesDoc.cases ?? []);
+const realCases = rawCases.filter((c) => c.kind === 'real_reference');
+if (!realCases.length) {
+  fail('no real_reference cases in benchmarks/real/corporate-registry-v2.json');
+  process.exit(2);
+}
+let preferredMinerIds = PREFERRED_MINER_IDS;
+if (PLAN_JSON) {
+  const plan = JSON.parse(await readFile(PLAN_JSON, 'utf8'));
+  const ids = plan.minerIds ?? (plan.candidateMiners ?? []).map((m) => m.id);
+  if (!Array.isArray(ids) || !ids.length) {
+    fail(`TALLYMARK_PLAN_JSON (${PLAN_JSON}) has no candidate miner ids`);
+    process.exit(2);
+  }
+  preferredMinerIds = ids.map(String);
+}
 
 function fail(msg) {
   console.error(`PREFLIGHT FAIL: ${msg}`);
@@ -102,8 +118,8 @@ if (!selected.ok) {
 }
 
 let nextGasEstimate = 0;
+let depositGasUsd = 0;
 if (bounded.scheme === 'escrow') {
-  nextGasEstimate = 0;
   if (process.env.TALLYMARK_ESCROW_BALANCE_USD == null) {
     fail('Escrow rail selected but TALLYMARK_ESCROW_BALANCE_USD is unset — verify deposit before run');
     process.exit(2);
@@ -118,13 +134,39 @@ if (bounded.scheme === 'escrow') {
     fail('exact rail requires TALLYMARK_GAS_ESTIMATE_USD (finite pre-execution per-request gas estimate in USD)');
     process.exit(2);
   }
-  nextGasEstimate = GAS_ESTIMATE_USD;
-  assertRailFeePolicy({ scheme: 'exact', nextEstimateUsd: nextGasEstimate });
+  if (ETH_USD == null || !Number.isFinite(ETH_USD)) {
+    fail('exact rail requires TALLYMARK_ETH_USD — receipts must reconcile against the gas ceiling');
+    process.exit(2);
+  }
+}
+
+try {
+  const feePlan = planRailFeeBudget({
+    scheme: bounded.scheme,
+    nextEstimateUsd: bounded.scheme === 'exact' ? GAS_ESTIMATE_USD : 0,
+    ethUsd: ETH_USD,
+    escrowDepositGasUsd:
+      process.env.TALLYMARK_ESCROW_DEPOSIT_GAS_USD != null
+        ? Number(process.env.TALLYMARK_ESCROW_DEPOSIT_GAS_USD)
+        : null,
+  });
+  nextGasEstimate = feePlan.nextEstimateUsd;
+  depositGasUsd = feePlan.depositGasUsd;
+} catch (e) {
+  fail(e.message);
+  process.exit(2);
 }
 
 const gasLedger = createGasLedger();
+if (depositGasUsd > 0) {
+  gasLedger.record({
+    kind: 'escrow_deposit',
+    gasUsd: depositGasUsd,
+    note: 'declared via TALLYMARK_ESCROW_DEPOSIT_GAS_USD',
+  });
+}
 assertGasBudget({
-  spentGasUsd: gasLedger.totalUsd(),
+  spentGasUsd: gasLedger.combinedUsd(),
   ceilingGasUsd: GAS_CEILING,
   nextEstimateUsd: nextGasEstimate,
 });
@@ -141,7 +183,7 @@ const results = [];
 let spent = 0;
 let stopped = null;
 
-for (const minerId of PREFERRED_MINER_IDS) {
+for (const minerId of preferredMinerIds) {
   for (const c of realCases) {
     const remaining = CEILING - spent;
     if (remaining < 0.01 - 1e-9) {
@@ -150,12 +192,12 @@ for (const minerId of PREFERRED_MINER_IDS) {
     }
     try {
       assertGasBudget({
-        spentGasUsd: gasLedger.totalUsd(),
+        spentGasUsd: gasLedger.combinedUsd(),
         ceilingGasUsd: GAS_CEILING,
         nextEstimateUsd: nextGasEstimate,
       });
     } catch (e) {
-      stopped = { reason: e.message, spentGasUsd: gasLedger.totalUsd() };
+      stopped = { reason: e.message, spentGasUsd: gasLedger.combinedUsd() };
       break;
     }
     try {
@@ -213,11 +255,15 @@ const successful = results.filter((r) => r.status === 'success');
 const report = {
   status: successful.length ? 'partial_or_complete' : 'blocked_or_failed',
   paidRequestsExecuted: successful.length > 0,
+  casesSource: 'benchmarks/real/corporate-registry-v2.json',
+  realCaseCount: realCases.length,
+  minerIdSource: PLAN_JSON ? PLAN_JSON : 'PREFERRED_MINER_IDS',
   spentUsd: spent,
   ceilingUsd: CEILING,
   gasCeilingUsd: GAS_CEILING,
   spentGasUsd: gasLedger.totalUsd(),
   escrowDepositGasUsd: gasLedger.depositUsd(),
+  combinedGasUsd: gasLedger.combinedUsd(),
   gasLedger: gasLedger.entries(),
   remainingUsd: CEILING - spent,
   stopped,
