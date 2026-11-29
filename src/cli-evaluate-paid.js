@@ -35,6 +35,8 @@ const GAS_ESTIMATE_USD =
 
 const PREFERRED_MINER_IDS = ['774921', '4433', '77393', '6164', '83159274', '1900999000'];
 const PLAN_JSON = process.env.TALLYMARK_PLAN_JSON ?? null;
+const PREFERRED_SCHEME = process.env.TALLYMARK_PREFERRED_SCHEME ?? 'escrow';
+const SETTLEMENT = process.env.TALLYMARK_SETTLEMENT ?? null;
 
 const casesDoc = JSON.parse(
   await readFile(new URL('../benchmarks/real/corporate-registry-v2.json', import.meta.url), 'utf8'),
@@ -64,6 +66,27 @@ function fail(msg) {
 console.error('=== TALLYMARK paid evaluation preflight ===');
 console.error(`Miner ceiling: $${CEILING}`);
 console.error(`Gas ceiling: ${Number.isFinite(GAS_CEILING) ? '$' + GAS_CEILING : '(unset)'}`);
+if (!['escrow', 'exact'].includes(PREFERRED_SCHEME)) {
+  fail(`unsupported TALLYMARK_PREFERRED_SCHEME '${PREFERRED_SCHEME}' (expected escrow or exact)`);
+  process.exit(2);
+}
+let settlementFn = null;
+if (SETTLEMENT) {
+  if (SETTLEMENT !== 'x402-exact-base-sepolia') {
+    fail(`unsupported TALLYMARK_SETTLEMENT '${SETTLEMENT}' (expected x402-exact-base-sepolia)`);
+    process.exit(2);
+  }
+  const { createExactBaseSepoliaSettle } = await import('./payment/settle-x402.js');
+  try {
+    settlementFn = createExactBaseSepoliaSettle();
+  } catch (e) {
+    fail(`settlement wiring failed: ${e.message}`);
+    process.exit(2);
+  }
+  console.error('Settlement wired: audited x402 exact on eip155:84532 (scoped signing only).');
+} else {
+  console.error('No settlement function wired: the handler will refuse to sign (safety gate).');
+}
 
 if (!APPROVED) {
   fail('TALLYMARK_OPERATOR_APPROVED=1 is required');
@@ -104,16 +127,14 @@ if (challengeProbe.status !== 402) {
   process.exit(2);
 }
 
-const accepts = challengeProbe.challenge?.accepts || challengeProbe.challenge?.raw?.accepts || [];
-const bounded = selectBoundedPayment(accepts);
-if (!bounded.ok) {
-  fail(bounded.reason || 'no bounded payment rail');
-  process.exit(2);
-}
-
-const selected = selectPaymentOption(challengeProbe.challenge);
+const selected = selectPaymentOption(challengeProbe.challenge, PREFERRED_SCHEME);
 if (!selected.ok) {
   fail(selected.reason);
+  process.exit(2);
+}
+const bounded = selectBoundedPayment([selected.selected]);
+if (!bounded.ok) {
+  fail(bounded.reason || 'no bounded payment rail');
   process.exit(2);
 }
 
@@ -171,7 +192,11 @@ assertGasBudget({
   nextEstimateUsd: nextGasEstimate,
 });
 
-const paymentHandler = createPaymentHandler({ remainingBudgetUsd: CEILING });
+const paymentHandler = createPaymentHandler({
+  remainingBudgetUsd: CEILING,
+  settle: settlementFn,
+  preferredScheme: PREFERRED_SCHEME,
+});
 const adapter = createTelegraphAdapter({
   allowPaid: true,
   operatorApproved: true,
@@ -206,7 +231,7 @@ for (const minerId of preferredMinerIds) {
         params: c.params,
         minerId,
         paymentHandler: async (challenge) => {
-          const sel = selectPaymentOption(challenge);
+          const sel = selectPaymentOption(challenge, PREFERRED_SCHEME);
           if (!sel.ok) throw new Error(sel.reason);
           if (sel.priceUsd > remaining + 1e-9) {
             throw new Error(`price ${sel.priceUsd} > remaining ${remaining}`);
@@ -242,7 +267,7 @@ for (const minerId of preferredMinerIds) {
       });
     } catch (err) {
       results.push({ status: 'failed', minerId, caseId: c.id, error: err.message });
-      if (/ceiling|budget|challenge rejected|cannot sign|settle\(\)|Network fee/i.test(err.message)) {
+      if (/ceiling|budget|challenge rejected|cannot sign|settle\(\)|Network fee|refus/i.test(err.message)) {
         stopped = { reason: err.message, spent, spentGasUsd: gasLedger.totalUsd() };
         break;
       }

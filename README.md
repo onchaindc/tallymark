@@ -589,7 +589,7 @@ The paid runner is:
 node src/cli-evaluate-paid.js
 ```
 
-**Operational warning:** the paid runner is gated, and the payment-handler interface requires an audited settlement function. The default handler intentionally refuses to sign automatically when no settlement function is supplied. Do not treat the presence of the CLI or wallet credentials as proof that a live paid run is ready. Confirm the settlement implementation, selected payment rail, gas policy, escrow funding state, and output ledger before authorizing execution.
+**Operational warning:** the paid runner is gated. The handler refuses to sign unless an audited settlement function is wired with `TALLYMARK_SETTLEMENT=x402-exact-base-sepolia`; without it nothing signs. The shipped settlement (`src/payment/settle-x402.js`) signs **only** the option that passed the allowlist validation (exact scheme on Base Sepolia), refuses any scheme/destination/amount deviation from the validated entry, never forwards the raw server `accepts` array to the signer, and builds receipts from validated fields only — no fabricated defaults. Do not treat the presence of the CLI or wallet credentials as proof that a live paid run is ready. Confirm the settlement implementation, selected payment rail (`TALLYMARK_PREFERRED_SCHEME`), gas policy, escrow funding state, and output ledger before authorizing execution.
 
 No paid request should be executed merely to test whether the command starts.
 
@@ -746,7 +746,8 @@ The following items are intentionally distinguished from implemented v1.0.0 func
 ### Still requiring integration or operational proof
 
 - Independently verify on-chain settlement rather than relying only on receipt shape.
-- Complete and audit the payment settlement callback used by the paid runner.
+- Independently verify the x402 settlement signature against chain state (current receipts are scoped-signing structural evidence, not chain-read proof).
+- Add an audited escrow settle path — the shipped settlement is exact-rail only.
 - Fund and verify the escrow deposit path before relying on escrow for larger runs.
 - Expand jurisdiction coverage only with authoritative reference sources and explicit field mappings.
 - Refresh time-sensitive reference records on a documented cadence.

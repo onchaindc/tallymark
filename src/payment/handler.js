@@ -109,17 +109,19 @@ export function validateChallengeOption(option) {
   return { ok: true, option: match, priceUsd };
 }
 
-export function selectPaymentOption(challenge) {
+export function selectPaymentOption(challenge, preferredScheme = 'escrow') {
   const accepts = challenge?.accepts ?? challenge?.raw?.accepts ?? [];
   if (!Array.isArray(accepts) || accepts.length === 0) {
     return { ok: false, reason: 'no accepts in challenge' };
   }
 
-  const ordered = [
-    ...accepts.filter((a) => a.scheme === 'escrow'),
-    ...accepts.filter((a) => a.scheme === 'exact' && a.network === 'eip155:84532'),
-    ...accepts.filter((a) => a.scheme === 'exact'),
-  ];
+  const escrow = accepts.filter((a) => a.scheme === 'escrow');
+  const exactBase = accepts.filter((a) => a.scheme === 'exact' && a.network === 'eip155:84532');
+  const exactOther = accepts.filter((a) => a.scheme === 'exact' && a.network !== 'eip155:84532');
+  const ordered =
+    preferredScheme === 'exact'
+      ? [...exactBase, ...exactOther, ...escrow]
+      : [...escrow, ...exactBase, ...exactOther];
 
   for (const opt of ordered) {
     const v = validateChallengeOption(opt);
@@ -168,7 +170,7 @@ export function createPaymentHandler(options = {}) {
   }
 
   return async function paymentHandler(challenge) {
-    const sel = selectPaymentOption(challenge);
+    const sel = selectPaymentOption(challenge, options.preferredScheme);
     if (!sel.ok) {
       throw new Error(`Payment challenge rejected: ${sel.reason}`);
     }
