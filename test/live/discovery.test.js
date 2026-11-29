@@ -22,10 +22,10 @@ test('live free discovery returns array-shaped miner catalog', async (t) => {
 test('live registry capability probe runs without paid calls', async (t) => {
   const adapter = new TelegraphAdapter({ timeoutMs: 15_000 });
   try {
-    const probe = await adapter.probeRegistryCapability();
-    assert.equal(typeof probe.scanned, 'number');
-    assert.ok(Array.isArray(probe.matches));
-    assert.match(probe.note, /No paid inference/);
+    const probe = await adapter.verifyCorporateRegistryCapability();
+    assert.equal(probe.intent_id, 'CORPORATE_REGISTRY_LOOKUP_GENERAL');
+    assert.ok(Array.isArray(probe.miners));
+    assert.equal(probe.paidRequestsExecuted, false);
   } catch (err) {
     t.skip(`Live probe unavailable: ${err.message}`);
   }
