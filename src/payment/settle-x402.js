@@ -50,15 +50,46 @@ export function createExactBaseSepoliaSettle() {
     if (String(selected.payTo || '').toLowerCase() !== String(validated.payTo).toLowerCase()) {
       throw new Error('selected destination deviates from validated allowlist entry — refusing to sign');
     }
-    if (selected.amount == null || String(selected.amount) !== String(validated.amount)) {
+    // Live-protocol drift fix (audit-preserving): current node challenges express the
+    // price as `price: "$0.01"` and carry no `amount` field, while the validated
+    // allowlist entry is denominated in µUSDC (6 decimals). Normalize the selected
+    // option's OWN price/amount into µUSDC and require exact equality with the
+    // validated amount. This strengthens the original check: previously an option
+    // with no `amount` field could never match, and a mismatched live price was only
+    // caught indirectly in validateChallengeOption. Any deviation still refuses.
+    const selectedAmountUsd =
+      selected.amount != null
+        ? Number(selected.amount) / 1e6
+        : typeof selected.price === 'string' && selected.price.startsWith('$')
+          ? Number(selected.price.slice(1))
+          : null;
+    const selectedAmountUusdc =
+      selectedAmountUsd != null && Number.isFinite(selectedAmountUsd)
+        ? String(Math.round(selectedAmountUsd * 1e6))
+        : null;
+    if (
+      selectedAmountUusdc == null ||
+      selectedAmountUusdc !== String(validated.amount)
+    ) {
       throw new Error(
-        `selected amount ${selected.amount} does not match validated amount ${validated.amount} — refusing to sign`,
+        `selected amount ${selectedAmountUusdc ?? 'unparsable'} does not match validated amount ${validated.amount} — refusing to sign`,
       );
     }
 
+    // The option handed to the signer carries the VALIDATED amount (µUSDC) and the
+    // VALIDATED asset — the live challenge omits both fields, so they are restored
+    // from the allowlist entry that selectPaymentOption validated. The signature
+    // therefore always covers exactly the allowlisted destination+amount+asset.
+    // No other field is added or rewritten.
     const paymentRequired = {
       x402Version: 2,
-      accepts: [{ ...selected }],
+      accepts: [{
+        ...selected,
+        amount: validated.amount,
+        asset: validated.asset,
+        extra: validated.extra,
+        maxTimeoutSeconds: validated.maxTimeoutSeconds,
+      }],
       error: challenge?.error || 'Payment required',
       resource: challenge?.resource ?? challenge?.raw?.resource,
     };
@@ -69,7 +100,7 @@ export function createExactBaseSepoliaSettle() {
       receipt: {
         scheme: validated.scheme,
         network: validated.network,
-        amount: String(selected.amount),
+        amount: String(validated.amount),
         payTo: validated.payTo,
         asset: validated.asset ?? null,
         amountUsd: priceUsd,

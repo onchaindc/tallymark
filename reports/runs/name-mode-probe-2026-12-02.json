@@ -1,0 +1,22 @@
+{
+  "probe": "input-mode name vs registration-number",
+  "minerId": "6314",
+  "spentUsd": 0,
+  "results": [
+    {
+      "status": "failed",
+      "caseId": "name-openai-uk-14367667",
+      "error": "Payment was rejected or not accepted; server still returned 402. Node said: {\"error\":\"payment required\",\"hint\":\"the payment was verified but could not be settled — this is usually the facilitator, not your signature. Retry; if it persists, report the reason above.\",\"reason\":\"settlement failed: unexpected_settle_err"
+    },
+    {
+      "status": "failed",
+      "caseId": "name-deepmind-07386350",
+      "error": "Payment was rejected or not accepted; server still returned 402. Node said: {\"error\":\"payment required\",\"hint\":\"the payment was verified but could not be settled — this is usually the facilitator, not your signature. Retry; if it persists, report the reason above.\",\"reason\":\"settlement failed: unexpected_settle_err"
+    },
+    {
+      "status": "failed",
+      "caseId": "name-wise-07209813",
+      "error": "Payment was rejected or not accepted; server still returned 402. Node said: {\"error\":\"payment required\",\"hint\":\"the payment was verified but could not be settled — this is usually the facilitator, not your signature. Retry; if it persists, report the reason above.\",\"reason\":\"settlement failed: unexpected_settle_err"
+    }
+  ]
+}

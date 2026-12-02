@@ -24,6 +24,12 @@ export const ALLOWED_PAYMENT_OPTIONS = Object.freeze([
     payTo: '0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e',
     amount: '10000',
     asset: '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+    // EIP-712 domain for EIP-3009 signing, verified on-chain 2026-12-02:
+    // name() = "USDC", version() = "2" on this exact asset contract.
+    extra: { name: 'USDC', version: '2' },
+    // Authorization validity window for EIP-3009 (the live challenge omits it).
+    // A signature-validity parameter only — it does not change the spend.
+    maxTimeoutSeconds: 300,
     priceUsd: 0.01,
   },
   {

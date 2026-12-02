@@ -1,0 +1,9 @@
+{
+  "minerIds": [
+    "6314",
+    "6153",
+    "3160"
+  ],
+  "note": "top-3 ranked incumbents on CORPORATE_REGISTRY_LOOKUP_GENERAL at epoch 102 (rank 1/2/3: praman-compliance-miner 0.9271, breadwinner-price 0.9043, corp-os-eu 0.8778); measured independently by TALLYMARK v2 benchmark",
+  "pool_snapshot": "reports/reconnaissance/registry_pool_2026-12-02.json"
+}

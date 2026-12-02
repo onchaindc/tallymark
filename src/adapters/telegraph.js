@@ -197,7 +197,12 @@ export class TelegraphAdapter {
 
     const paid = await this.#post('/engine/v1/ask', body, paymentHeaders);
     if (paid.status === 402) {
-      throw new Error('Payment was rejected or not accepted; server still returned 402.');
+      // Surface the node's refusal reason instead of a bare 402 — the body
+      // distinguishes payment rejection from pricing/availability refusals.
+      const reason = String(paid.text ?? '').slice(0, 240);
+      throw new Error(
+        `Payment was rejected or not accepted; server still returned 402.${reason ? ` Node said: ${reason}` : ''}`,
+      );
     }
     if (paid.status < 200 || paid.status >= 300) {
       throw new Error(`Paid ask failed: HTTP ${paid.status} ${String(paid.text).slice(0, 200)}`);

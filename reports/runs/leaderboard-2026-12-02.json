@@ -1,0 +1,4556 @@
+{
+  "runId": "tallymark-public-registry-2026-12-02",
+  "measuredAt": "2026-12-02T16:15:15.781Z",
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "candidatesSource": "top-3 ranked incumbents at epoch 102 (node registry, rank 1/2/3)",
+  "casesSource": "benchmarks/real/corporate-registry-v2.json (19 real-reference cases, Companies House GB + SEC EDGAR US)",
+  "paidRunReport": "reports/runs/paid-eval-corporate-registry-2026-12-02.json",
+  "spentUsd": 0.5300000000000002,
+  "successes": 53,
+  "failures": [
+    {
+      "minerId": "3160",
+      "caseId": "ch-dissolved-03877937",
+      "error": "This operation was aborted"
+    },
+    {
+      "minerId": "3160",
+      "caseId": "ch-spotify-06436047",
+      "error": "This operation was aborted"
+    },
+    {
+      "minerId": "3160",
+      "caseId": "ch-wise-payments-07209813",
+      "error": "Payment was rejected or not accepted; server still returned 402."
+    },
+    {
+      "minerId": "3160",
+      "caseId": "ch-uber-britannia-08823469",
+      "error": "Payment was rejected or not accepted; server still returned 402."
+    }
+  ],
+  "scoringEngine": "src/evaluator.js evaluateRun (accuracy .50 / completeness .20 / evidence .20 / freshness .10)",
+  "leaderboard": [
+    {
+      "providerId": "3160",
+      "providerName": "corp-os-eu",
+      "caseScores": [
+        {
+          "caseId": "ch-openai-uk-14367667",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "OPENAI UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "14367667",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1587,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-deepmind-07386350",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "DEEPMIND TECHNOLOGIES LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "07386350",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1782,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-bbc-commercial-04463534",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "BBC COMMERCIAL LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "04463534",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 864,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-dissolved-03877937",
+          "excluded": false,
+          "failureCode": "transport_failure",
+          "transportError": "no_response",
+          "accuracy": 0,
+          "completeness": 0,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0,
+          "unsupportedClaimKeys": [],
+          "unsupportedClaimCount": 0,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "THE PULVER CARR PARTNERSHIP LIMITED",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03877937",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "active",
+              "expected": false,
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "status",
+              "expected": "dissolved",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            }
+          ]
+        },
+        {
+          "caseId": "ch-arm-02587607",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "ARM LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "02587607",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1742,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-revolut-08804411",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "REVOLUT LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08804411",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 834,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-apple-0000320193",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "Apple Inc.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0000320193",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1216,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-microsoft-0000789019",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "MICROSOFT CORP",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0000789019",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1101,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-google-uk-03977902",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "GOOGLE UK LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03977902",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 842,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-amazon-uk-03223028",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "AMAZON UK SERVICES LTD.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03223028",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1628,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-meta-platforms-tech-uk-13792358",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "META PLATFORMS TECHNOLOGIES UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "13792358",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1180,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-alphabet-0001652044",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "Alphabet Inc.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0001652044",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1011,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-nvidia-0001045810",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "NVIDIA CORP",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0001045810",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 4488,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-stripe-08480771",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "STRIPE PAYMENTS UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08480771",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 822,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-salesforce-05094083",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "SALESFORCE UK LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "05094083",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 867,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-nvidia-uk-03900676",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "NVIDIA LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03900676",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1565,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-spotify-06436047",
+          "excluded": false,
+          "failureCode": "transport_failure",
+          "transportError": "no_response",
+          "accuracy": 0,
+          "completeness": 0,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0,
+          "unsupportedClaimKeys": [],
+          "unsupportedClaimCount": 0,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "SPOTIFY LIMITED",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "registration_id",
+              "expected": "06436047",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            }
+          ]
+        },
+        {
+          "caseId": "ch-wise-payments-07209813",
+          "excluded": false,
+          "failureCode": "transport_failure",
+          "transportError": "no_response",
+          "accuracy": 0,
+          "completeness": 0,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0,
+          "unsupportedClaimKeys": [],
+          "unsupportedClaimCount": 0,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "WISE PAYMENTS LIMITED",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "registration_id",
+              "expected": "07209813",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            }
+          ]
+        },
+        {
+          "caseId": "ch-uber-britannia-08823469",
+          "excluded": false,
+          "failureCode": "transport_failure",
+          "transportError": "no_response",
+          "accuracy": 0,
+          "completeness": 0,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0,
+          "unsupportedClaimKeys": [],
+          "unsupportedClaimCount": 0,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "UBER BRITANNIA LIMITED",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08823469",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "failureCode": "transport_failure"
+            }
+          ]
+        }
+      ],
+      "measuredCaseCount": 19,
+      "accuracy": 0.16842105263157897,
+      "completeness": 0.33684210526315794,
+      "evidence": 0,
+      "freshness": 0,
+      "overall": 0.1515789473684211,
+      "unsupportedClaimCount": 30,
+      "unsupportedClaimKeys": [
+        "incorporated",
+        "registered_address"
+      ],
+      "totalCostUsd": 0.15,
+      "avgLatencyMs": 1435.2666666666667,
+      "measuredOnly": true,
+      "reliabilityClaim": null,
+      "note": "Overall is a weighted blend of measured dimensions. Unsupported extra claim keys are reported separately and are not folded into the weighted score."
+    },
+    {
+      "providerId": "6153",
+      "providerName": "breadwinner-price",
+      "caseScores": [
+        {
+          "caseId": "ch-openai-uk-14367667",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "OPENAI UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "14367667",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1492,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-deepmind-07386350",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "DEEPMIND TECHNOLOGIES LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "07386350",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 2486,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-bbc-commercial-04463534",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "BBC COMMERCIAL LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "04463534",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 766,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-dissolved-03877937",
+          "excluded": false,
+          "accuracy": 0.4,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.28,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "THE PULVER CARR PARTNERSHIP LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03877937",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": false,
+              "actual": false,
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "dissolved",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "missing_evidence",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1721,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-arm-02587607",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "ARM LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "02587607",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1872,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-revolut-08804411",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "REVOLUT LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08804411",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 940,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-apple-0000320193",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "Apple Inc.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0000320193",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1039,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-microsoft-0000789019",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "MICROSOFT CORP",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0000789019",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1171,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-google-uk-03977902",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "GOOGLE UK LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03977902",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 710,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-amazon-uk-03223028",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "AMAZON UK SERVICES LTD.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03223028",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1596,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-meta-platforms-tech-uk-13792358",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "META PLATFORMS TECHNOLOGIES UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "13792358",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1270,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-alphabet-0001652044",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "Alphabet Inc.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0001652044",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1231,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-nvidia-0001045810",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "NVIDIA CORP",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0001045810",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1253,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-stripe-08480771",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "STRIPE PAYMENTS UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08480771",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 746,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-salesforce-05094083",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "SALESFORCE UK LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "05094083",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 720,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-nvidia-uk-03900676",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "NVIDIA LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03900676",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1545,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-spotify-06436047",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "SPOTIFY LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "06436047",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1030,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-wise-payments-07209813",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "WISE PAYMENTS LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "07209813",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 835,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-uber-britannia-08823469",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "UBER BRITANNIA LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08823469",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1313,
+          "costUsd": 0.01,
+          "responseHash": null
+        }
+      ],
+      "measuredCaseCount": 19,
+      "accuracy": 0.22105263157894742,
+      "completeness": 0.42105263157894746,
+      "evidence": 0,
+      "freshness": 0,
+      "overall": 0.1947368421052632,
+      "unsupportedClaimCount": 38,
+      "unsupportedClaimKeys": [
+        "incorporated",
+        "registered_address"
+      ],
+      "totalCostUsd": 0.19000000000000003,
+      "avgLatencyMs": 1249.2631578947369,
+      "measuredOnly": true,
+      "reliabilityClaim": null,
+      "note": "Overall is a weighted blend of measured dimensions. Unsupported extra claim keys are reported separately and are not folded into the weighted score."
+    },
+    {
+      "providerId": "6314",
+      "providerName": "praman-compliance-miner",
+      "caseScores": [
+        {
+          "caseId": "ch-openai-uk-14367667",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "OPENAI UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "14367667",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1993,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-deepmind-07386350",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "DEEPMIND TECHNOLOGIES LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "07386350",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1787,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-bbc-commercial-04463534",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "BBC COMMERCIAL LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "04463534",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 824,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-dissolved-03877937",
+          "excluded": false,
+          "accuracy": 0.4,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.28,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "THE PULVER CARR PARTNERSHIP LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03877937",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": false,
+              "actual": false,
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "dissolved",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "missing_evidence",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1813,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-arm-02587607",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "ARM LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "02587607",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1692,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-revolut-08804411",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "REVOLUT LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08804411",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 754,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-apple-0000320193",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "Apple Inc.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0000320193",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1121,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-microsoft-0000789019",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "MICROSOFT CORP",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0000789019",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1488,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-google-uk-03977902",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "GOOGLE UK LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03977902",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 755,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-amazon-uk-03223028",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "AMAZON UK SERVICES LTD.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03223028",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1486,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-meta-platforms-tech-uk-13792358",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "META PLATFORMS TECHNOLOGIES UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "13792358",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1244,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-alphabet-0001652044",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "Alphabet Inc.",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0001652044",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1186,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "sec-nvidia-0001045810",
+          "excluded": false,
+          "accuracy": 0.25,
+          "completeness": 0.5,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.225,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "NVIDIA CORP",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "0001045810",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "US",
+              "actual": "US",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1225,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-stripe-08480771",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "STRIPE PAYMENTS UK LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08480771",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 753,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-salesforce-05094083",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "SALESFORCE UK LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "05094083",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 729,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-nvidia-uk-03900676",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "NVIDIA LTD",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "03900676",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1510,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-spotify-06436047",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "SPOTIFY LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "06436047",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 999,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-wise-payments-07209813",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "WISE PAYMENTS LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "07209813",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 875,
+          "costUsd": 0.01,
+          "responseHash": null
+        },
+        {
+          "caseId": "ch-uber-britannia-08823469",
+          "excluded": false,
+          "accuracy": 0.2,
+          "completeness": 0.4,
+          "evidence": 0,
+          "freshness": 0,
+          "overall": 0.18000000000000002,
+          "claimResults": [
+            {
+              "key": "legal_name",
+              "expected": "UBER BRITANNIA LIMITED",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            },
+            {
+              "key": "registration_id",
+              "expected": "08823469",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "exact"
+            },
+            {
+              "key": "jurisdiction",
+              "expected": "GB",
+              "actual": "GB",
+              "hit": true,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_evidence",
+              "rule": "exact"
+            },
+            {
+              "key": "active",
+              "expected": true,
+              "actual": false,
+              "hit": false,
+              "present": true,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "incorrect",
+              "rule": "exact"
+            },
+            {
+              "key": "status",
+              "expected": "active",
+              "actual": null,
+              "hit": false,
+              "present": false,
+              "hasValidEvidence": false,
+              "fresh": false,
+              "failureCode": "missing_value",
+              "rule": "case_insensitive"
+            }
+          ],
+          "providerVerifiedIgnored": false,
+          "unsupportedClaimKeys": [
+            "incorporated",
+            "registered_address"
+          ],
+          "unsupportedClaimCount": 2,
+          "failureCodes": [
+            "missing_value",
+            "missing_value",
+            "missing_evidence",
+            "incorrect",
+            "missing_value",
+            "unsupported_claim"
+          ],
+          "latencyMs": 1776,
+          "costUsd": 0.01,
+          "responseHash": null
+        }
+      ],
+      "measuredCaseCount": 19,
+      "accuracy": 0.22105263157894742,
+      "completeness": 0.42105263157894746,
+      "evidence": 0,
+      "freshness": 0,
+      "overall": 0.1947368421052632,
+      "unsupportedClaimCount": 38,
+      "unsupportedClaimKeys": [
+        "incorporated",
+        "registered_address"
+      ],
+      "totalCostUsd": 0.19000000000000003,
+      "avgLatencyMs": 1263.6842105263158,
+      "measuredOnly": true,
+      "reliabilityClaim": null,
+      "note": "Overall is a weighted blend of measured dimensions. Unsupported extra claim keys are reported separately and are not folded into the weighted score."
+    }
+  ]
+}
