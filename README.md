@@ -14,6 +14,7 @@ TALLYMARK is an independent evaluator and benchmarking system. It is not itself 
 
 ## Contents
 
+- [Try it in 60 seconds](#try-it-in-60-seconds)
 - [Why TALLYMARK exists](#why-tallymark-exists)
 - [What it evaluates](#what-it-evaluates)
 - [Architecture](#architecture)
@@ -32,6 +33,21 @@ TALLYMARK is an independent evaluator and benchmarking system. It is not itself 
 - [Known limitations and roadmap](#known-limitations-and-roadmap)
 - [Security](#security)
 - [License](#license)
+
+## Try it in 60 seconds
+
+Free only — no wallet, no approval flag, no spend:
+
+```bash
+git clone https://github.com/onchaindc/tallymark.git && cd tallymark
+npm install
+npm run discover      # free live read: who is serving on the Telegraph node right now
+npm test              # offline: the deterministic scorer, adapter and payment gates under test
+```
+
+`discover` performs free network reads only. Planning an evaluation (`npm run capability`, then `npm run dry-run`) is also free; paid execution stays gated behind explicit operator approval and a spend ceiling — see [Operator workflow](#operator-workflow).
+
+**Every result keeps its receipt.** A retained response stores the raw answer, its SHA-256 response hash, the per-claim evidence records (`source`, `observedAt`, `contentHash`), cost and latency metadata, and the payment receipt where one exists. Any score in a report can therefore be re-inspected and re-scored offline from the retained artifacts, without trusting the evaluator or the provider — see [Evidence, provenance, and reproducibility](#evidence-provenance-and-reproducibility).
 
 ## Evaluator-track submission
 

@@ -1,0 +1,50 @@
+# TALLYMARK — Telegraph Hackathon Season II registration manifest (Anjoman)
+# Full submission package and evidence: SUBMISSION.md, reports/runs/, benchmarks/
+
+project:
+  name: tallymark
+  display_name: TALLYMARK
+  tagline: Independent evaluation and scoring for corporate-registry intents
+  description: >-
+    TALLYMARK is an independent evaluator for the CORPORATE_REGISTRY_LOOKUP_GENERAL
+    intent. It ships a 19-case real-reference benchmark (15 Companies House GB,
+    4 SEC EDGAR US), a 6-entity held-out adversarial set, 265 preference pairs for
+    evaluator training, and a pure-JavaScript scoring engine that grades accuracy,
+    completeness, evidence and freshness against independent reference values,
+    ignoring provider self-verification as proof.
+
+event:
+  name: telegraph-hackathon-season-2
+  track: track-02-evaluators
+
+team:
+  name: onchaindc
+  github: onchaindc
+  contact: iliasabdulsamad588@gmail.com
+
+links:
+  repository: https://github.com/onchaindc/tallymark
+  submission_readme: https://github.com/onchaindc/tallymark/blob/main/SUBMISSION.md
+  leaderboard_report: https://github.com/onchaindc/tallymark/blob/main/reports/runs/LEADERBOARD-2026-12-02.md
+  ci_data_gate: https://github.com/onchaindc/tallymark/actions/runs/45908332861
+
+submission:
+  type: evaluation-material-and-tooling
+  intent: CORPORATE_REGISTRY_LOOKUP_GENERAL
+  honest_scope: >-
+    Evaluation material and independent evaluation tooling. Not a trained or
+    registered on-protocol judgment Evaluator adapter.
+  scoring:
+    accuracy_weight: 0.50
+    completeness_weight: 0.20
+    evidence_weight: 0.20
+    freshness_weight: 0.10
+  benchmarks:
+    real_reference_cases: 19
+    heldout_adversarial_entities: 6
+    preference_pairs: 265
+  paid_eval:
+    network: base-sepolia
+    asks: 53
+    spend_usd: 0.53
+    leaderboard_epoch: 102
